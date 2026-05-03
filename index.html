@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Студія навчання — головна</title>
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">StudyLab</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Меню
+        </button>
+        <nav id="site-nav" class="site-nav" data-nav>
+          <ul class="nav-list">
+            <li><a href="index.html" aria-current="page">Головна</a></li>
+            <li><a href="pages/catalog.html">Каталог курсів</a></li>
+            <li><a href="pages/favorites.html">Обране</a></li>
+            <li><a href="pages/about.html">Про нас</a></li>
+            <li><a href="pages/contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Змінити тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container">
+          <h1>Навчання вебтехнологій на практиці</h1>
+          <p class="lead">
+            Курси з фронтенду, дизайну та продукту. Каталог завантажується асинхронно з JSON — відкрийте
+            сторінку каталогу, щоб побачити пошук, фільтри та обране.
+          </p>
+          <p>
+            <a class="button button-primary" href="pages/catalog.html">Перейти до каталогу</a>
+            <a class="button button-ghost" href="pages/favorites.html">Моє обране</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span data-year></span> StudyLab. Лабораторна робота №9–10.</p>
+      </div>
+    </footer>
+
+    <script src="js/favorites.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

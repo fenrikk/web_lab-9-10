@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Обране — StudyLab</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html">StudyLab</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Меню
+        </button>
+        <nav id="site-nav" class="site-nav" data-nav>
+          <ul class="nav-list">
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="catalog.html">Каталог курсів</a></li>
+            <li><a href="favorites.html" aria-current="page">Обране</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Змінити тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container section">
+        <header class="section-header">
+          <h1>Обране</h1>
+          <p class="muted">Курси, які ви додали з каталогу. Список зберігається в localStorage.</p>
+        </header>
+
+        <section data-favorites-page>
+          <div class="catalog__state catalog__state--loading" data-favorites-loading>
+            <p class="catalog__spinner" aria-live="polite">Завантаження…</p>
+          </div>
+
+          <div class="catalog__state catalog__state--error is-hidden" data-favorites-error role="alert">
+            <p data-favorites-error-text>Не вдалося завантажити дані.</p>
+          </div>
+
+          <div class="favorites-empty is-hidden" data-favorites-empty>
+            <p>Тут поки порожньо. Додайте курси з каталогу кнопкою «В обране».</p>
+            <a class="button button-primary" href="catalog.html">Перейти до каталогу</a>
+          </div>
+
+          <div class="catalog__grid is-hidden" data-favorites-grid></div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal is-hidden" data-modal aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close tabindex="-1"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">×</button>
+        <div class="modal__body" data-modal-body></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span data-year></span> StudyLab. Лабораторна робота №9–10.</p>
+      </div>
+    </footer>
+
+    <script src="../js/favorites.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

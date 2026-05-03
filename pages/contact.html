@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакти — StudyLab</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html">StudyLab</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Меню
+        </button>
+        <nav id="site-nav" class="site-nav" data-nav>
+          <ul class="nav-list">
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="catalog.html">Каталог курсів</a></li>
+            <li><a href="favorites.html">Обране</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contact.html" aria-current="page">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Змінити тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container section">
+        <h1>Контакти</h1>
+        <form class="contact-form" data-contact-form novalidate>
+          <label class="field">
+            <span class="field__label">Ім’я</span>
+            <input class="field__input" type="text" name="name" required minlength="2" />
+            <span class="field__error is-hidden" data-error-for="name"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input class="field__input" type="email" name="email" required />
+            <span class="field__error is-hidden" data-error-for="email"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Повідомлення</span>
+            <textarea class="field__input" name="message" rows="4" required minlength="10"></textarea>
+            <span class="field__error is-hidden" data-error-for="message"></span>
+          </label>
+          <button type="submit" class="button button-primary">Надіслати</button>
+          <p class="form-success is-hidden" data-form-success>Дякуємо! Форма пройшла базову перевірку.</p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span data-year></span> StudyLab.</p>
+      </div>
+    </footer>
+
+    <script src="../js/favorites.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

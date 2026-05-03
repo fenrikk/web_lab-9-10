@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Про нас — StudyLab</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html">StudyLab</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Меню
+        </button>
+        <nav id="site-nav" class="site-nav" data-nav>
+          <ul class="nav-list">
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="catalog.html">Каталог курсів</a></li>
+            <li><a href="favorites.html">Обране</a></li>
+            <li><a href="about.html" aria-current="page">Про нас</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Змінити тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container section prose">
+        <h1>Про StudyLab</h1>
+        <p>
+          Навчальний мінісайт для лабораторних з вебтехнологій. У роботі №9–10 каталог курсів
+          формується динамічно з JSON: <code>fetch()</code>, стани завантаження та помилки, пошук і
+          обране в браузері.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span data-year></span> StudyLab.</p>
+      </div>
+    </footer>
+
+    <script src="../js/favorites.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

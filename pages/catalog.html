@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог курсів — StudyLab</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html">StudyLab</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Меню
+        </button>
+        <nav id="site-nav" class="site-nav" data-nav>
+          <ul class="nav-list">
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="catalog.html" aria-current="page">Каталог курсів</a></li>
+            <li><a href="favorites.html">Обране</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Змінити тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container section">
+        <header class="section-header">
+          <h1>Каталог курсів</h1>
+          <p class="muted">
+            Дані завантажуються через <code>fetch()</code> з локального JSON. Спробуйте пошук, фільтр
+            категорії та сортування разом.
+          </p>
+        </header>
+
+        <section class="catalog" data-catalog>
+          <div class="catalog__state catalog__state--loading" data-catalog-loading>
+            <p class="catalog__spinner" aria-live="polite">Завантаження каталогу…</p>
+          </div>
+
+          <div class="catalog__state catalog__state--error is-hidden" data-catalog-error role="alert">
+            <p data-catalog-error-text>Не вдалося завантажити дані.</p>
+            <button type="button" class="button button-primary" data-catalog-retry>Спробувати знову</button>
+          </div>
+
+          <div class="catalog__state catalog__state--empty is-hidden" data-catalog-empty>
+            <p>За вашим запитом нічого не знайдено. Змініть пошук або категорію.</p>
+          </div>
+
+          <div class="catalog__main is-hidden" data-catalog-main>
+            <div class="catalog__controls">
+              <label class="field">
+                <span class="field__label">Пошук</span>
+                <input
+                  type="search"
+                  class="field__input"
+                  data-catalog-search
+                  placeholder="Назва або опис…"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Категорія</span>
+                <select class="field__input" data-catalog-category>
+                  <option value="all">Усі</option>
+                  <option value="frontend">Frontend</option>
+                  <option value="design">Дизайн</option>
+                  <option value="courses">Загальні курси</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Сортування</span>
+                <select class="field__input" data-catalog-sort>
+                  <option value="title-asc">Назва (А–Я)</option>
+                  <option value="title-desc">Назва (Я–А)</option>
+                  <option value="rating-desc">Рейтинг (вище)</option>
+                  <option value="price-asc">Ціна (зростання)</option>
+                  <option value="price-desc">Ціна (спадання)</option>
+                  <option value="date-desc">Новизна</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="catalog__grid" data-catalog-grid></div>
+
+            <div class="catalog__more">
+              <button type="button" class="button button-secondary is-hidden" data-catalog-load-more>
+                Показати ще
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal is-hidden" data-modal aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close tabindex="-1"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">×</button>
+        <div class="modal__body" data-modal-body></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span data-year></span> StudyLab. Лабораторна робота №9–10.</p>
+      </div>
+    </footer>
+
+    <script src="../js/favorites.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>
